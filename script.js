@@ -13,33 +13,38 @@ function downloadImage(url) {
 	return new promise((resolve, reject) => {
 		const img = new Image();
 
-		img.onload = function () {
-			resolve(img);
-		};
-
-		img.onerror = function () {
-			reject(new Error("Failed to download image: " + url));
+		img.onload = () => resolve(img); {
+			
+		img.onerror = () => {
+			reject(new Error("Failed to download image")); 
 		};
 
 		img.src = url;
 	});
 }
 
-function downloadImage() {
+function downloadImages() {
+
+	loading.style.display = "block";
 	loading.innerHTML = "Loading...";
-	error.innerHTML = "";
-	output.innerHTML = "";
+	
+	 output.innerHTML = "";
+	 error.innerHTML = "";
+	
 
 	promise.all(imageUrls.map(downloadImage))
 	     .then((images) => {
-			 loading.innerHTML = "";
+			 
+			 loading.style.display = "none";
 
 			 images.forEach((img) => {
 				 output.appendChild(img);
 			 });
 		 })
 	     .catch((err) => {
-			 loading.innerHTML = "";
+			 
+			 loading.style.display = "none";
+			 
 			 error.innerHTML = err.message;
 		 });
 }
